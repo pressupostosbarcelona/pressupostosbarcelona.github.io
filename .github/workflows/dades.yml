@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["pipeline/**", "config/**", ".github/workflows/dades.yml"]
+    paths: ["pipeline/**", "config/**", "dades/originals/**", ".github/workflows/dades.yml"]
 
 permissions:
   contents: write
@@ -29,13 +29,32 @@ jobs:
       - name: Proves
         run: python -m unittest -v
 
-      - name: Descarregar originals (amb hash)
-        run: python -m pipeline.descarregar
+      # Open Data BCN no deixa baixar els fitxers des de GitHub (403), però sí llegir-ne les
+      # metadades. Aquí només es comprova si hi ha fitxers nous; es baixen amb descarregar-dades.bat.
+      - name: Comprovar si hi ha dades noves a Open Data BCN
+        id: comprovar
+        run: |
+          set +e
+          python -m pipeline.descarregar --comprovar | tee pendents.txt
+          echo "codi=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Avisar de dades noves
+        if: steps.comprovar.outputs.codi == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titol="Hi ha dades noves a Open Data BCN"
+          if [ -z "$(gh issue list --state open --search "$titol in:title" --json number --jq '.[].number')" ]; then
+            { echo "Executa descarregar-dades.bat a l'ordinador. Fitxers:"; echo; sed 's/^/- /' pendents.txt; } > cos.txt
+            gh issue create --title "$titol" --body-file cos.txt
+          fi
 
       - name: Normalitzar
+        if: hashFiles('dades/originals/manifest.json') != ''
         run: python -m pipeline.normalitzar
 
       - name: Verificar la quadratura
+        if: hashFiles('dades/originals/manifest.json') != ''
         run: python -m pipeline.verificar
 
       - name: Desar els canvis

@@ -19,7 +19,6 @@ from __future__ import annotations
 import csv
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
 from decimal import Decimal
 
 from pipeline.comu import ARREL, CONFIG, MANIFEST, NET, escriu_json, llegeix_json
@@ -64,8 +63,7 @@ def main() -> int:
             definitiu[a] += int(fila["credit_definitiu"])
 
     oficial, font_od04 = llegeix_od04()
-    informe = {"generat": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-               "font_executat": font_od04, "anys": {}}
+    informe = {"font_executat": font_od04, "anys": {}}
     errors, avisos = [], []
 
     for a in sorted(obligat):
