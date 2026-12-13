@@ -1,0 +1,60 @@
+name: Dades del pressupost
+
+on:
+  schedule:
+    - cron: "0 6 5 * *"   # el dia 5 de cada mes a les 6:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipeline/**", "config/**", ".github/workflows/dades.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dades
+  cancel-in-progress: false
+
+jobs:
+  dades:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Proves
+        run: python -m unittest -v
+
+      - name: Descarregar originals (amb hash)
+        run: python -m pipeline.descarregar
+
+      - name: Normalitzar
+        run: python -m pipeline.normalitzar
+
+      - name: Verificar la quadratura
+        run: python -m pipeline.verificar
+
+      - name: Desar els canvis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades
+          if git diff --cached --quiet; then
+            echo "Sense canvis a les dades."
+          else
+            git commit -m "Dades actualitzades $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Avisar si falla
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "La verificació de dades ha fallat ($(date -u +%Y-%m-%d))" \
+            --body "Execució: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. No s'ha publicat cap dada nova."

@@ -1,0 +1,1 @@
+# El pipeline només fa servir la biblioteca estàndard de Python (3.11 o superior).
