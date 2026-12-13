@@ -1,0 +1,3 @@
+# Web en construcció: no indexar fins que estigui acabada.
+User-agent: *
+Disallow: /
