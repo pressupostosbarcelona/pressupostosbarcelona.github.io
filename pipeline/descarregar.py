@@ -24,6 +24,23 @@ from pathlib import Path
 
 from pipeline.comu import CKAN, DATASETS, MANIFEST, ORIGINALS, PRIMER_ANY, escriu_json, llegeix_json, sha256
 
+def _usa_certificats_del_sistema() -> None:
+    """Fa que Python verifiqui els certificats amb el magatzem del sistema operatiu.
+
+    En ordinadors de feina amb inspecció SSL corporativa, el certificat de l'empresa
+    només és al magatzem de Windows (o macOS) i Python no el veu: dona l'error
+    CERTIFICATE_VERIFY_FAILED. El paquet 'truststore' ho resol sense desactivar
+    la verificació. Si no està instal·lat (p. ex. a GitHub Actions), no cal.
+    """
+    try:
+        import truststore
+    except ImportError:
+        return
+    truststore.inject_into_ssl()
+
+
+_usa_certificats_del_sistema()
+
 AGENT = "pressupostosbarcelona-pipeline/1.0 (+https://pressupostosbarcelona.github.io)"
 
 

@@ -3,6 +3,7 @@ rem Baixa els fitxers d'Open Data BCN, comprova que quadren i els puja a GitHub.
 rem Doble clic quan GitHub avisi que hi ha dades noves.
 cd /d "%~dp0"
 git pull || goto error
+python -m pip install --quiet --upgrade -r requirements.txt || goto error
 python -m pipeline.descarregar || goto error
 python -m pipeline.normalitzar || goto error
 python -m pipeline.verificar || goto error

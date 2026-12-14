@@ -1,1 +1,3 @@
-# El pipeline només fa servir la biblioteca estàndard de Python (3.11 o superior).
+# El pipeline fa servir la biblioteca estàndard de Python (3.11 o superior).
+# truststore: perquè Python confiï en els certificats de Windows/macOS (xarxes amb inspecció SSL).
+truststore>=0.9
