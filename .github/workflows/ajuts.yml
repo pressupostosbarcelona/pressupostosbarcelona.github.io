@@ -1,0 +1,59 @@
+name: Ajuts (subvencions)
+
+on:
+  schedule:
+    - cron: "30 6 5 * *"   # el dia 5 de cada mes, després de les dades del pressupost
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-l7oll7]
+    paths: ["config/temes/**", "eines/descarregar_ajuts.py", "eines/construir_ajuts.py", ".github/workflows/ajuts.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dades
+  cancel-in-progress: false
+
+jobs:
+  ajuts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Proves
+        run: python -m unittest -v tests.test_ajuts
+
+      # L'API de consulta d'Open Data BCN sí que respon des de GitHub (la descàrrega directa, no).
+      - name: Baixar les subvencions
+        run: python eines/descarregar_ajuts.py
+
+      - name: Classificar per temes
+        run: python eines/construir_ajuts.py
+
+      - name: Desar els canvis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades/ajuts dades/web/ajuts.json
+          if git diff --cached --quiet; then
+            echo "Sense canvis."
+          else
+            git commit -m "Ajuts actualitzats $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Avisar si falla
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "L'actualització dels ajuts ha fallat ($(date -u +%Y-%m-%d))" \
+            --body "Execució: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. No s'ha publicat cap dada nova."

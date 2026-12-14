@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajuts, un per un · Pressupostos de Barcelona</title>
+<meta name="description" content="Cada subvenció de l'Ajuntament de Barcelona, agrupada per temes que es poden comparar: qui la rep, per a què i quant.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Ajuts, un per un · Pressupostos de Barcelona">
+<meta property="og:description" content="Cada subvenció de l'Ajuntament de Barcelona, agrupada per temes que es poden comparar: qui la rep, per a què i quant.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/ajuts/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/ajuts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="ajuts">
+<main class="wrap">
+  <h1>Ajuts, un per un</h1>
+  <p class="mute" style="max-width:62ch">El pressupost arriba fins a la partida. Les subvencions que dona l'Ajuntament es publiquen una per una: qui la rep, per a què i quant. Aquí les agrupem per temes perquè es puguin comparar entre elles.</p>
+  <p class="faint" style="max-width:62ch">És una capa a part: les subvencions no diuen de quina partida del pressupost surten, i per això aquestes xifres no se sumen mai amb les del pressupost. <span id="periode"></span></p>
+
+  <section class="full" style="margin-top:20px" id="cmpsec">
+    <h2 style="margin-top:0">Compara dos temes</h2>
+    <div class="ctl" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="faint" for="sa">A</label><select class="btn" id="sa"></select>
+      <label class="faint" for="sb">B</label><select class="btn" id="sb"></select>
+      <button class="btn" id="enllac" type="button">Copia l'enllaç</button>
+    </div>
+    <div class="kpis" id="ck"></div>
+    <div class="bars" id="cbarres"></div>
+    <div class="llegenda" id="cll"></div>
+    <div class="scroll" style="margin-top:16px"><table id="ctaula"></table></div>
+  </section>
+
+  <section class="full" style="margin-top:16px">
+    <h2 style="margin-top:0">Cada tema per dins</h2>
+    <div class="seg" id="temes" role="tablist"></div>
+    <p class="mute" id="tdesc"></p>
+    <h3 id="ttot"></h3>
+    <p class="faint">Clica una categoria per treure-la o tornar-la a posar. Import atorgat menys el que s'ha retornat.</p>
+    <div class="grid g2">
+      <div id="cats" class="grid" style="gap:8px;align-content:start"></div>
+      <div><h3 style="margin-top:0">Per any</h3><div class="bars" id="tbarres"></div></div>
+    </div>
+    <h3 style="margin-top:24px">Els ajuts, un per un</h3>
+    <div class="ctl" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div class="cerca" style="flex:1;min-width:220px"><input id="filtre" type="search" placeholder="Filtra per beneficiari o objecte" aria-label="Filtra els ajuts"></div>
+      <select class="btn" id="fany" aria-label="Any"></select>
+      <button class="btn" id="csv" type="button">Baixa CSV</button>
+    </div>
+    <p class="faint" id="nfiles"></p>
+    <div class="scroll"><table id="taula"></table></div>
+    <p><button class="btn" id="mes" type="button" hidden>Mostra'n més</button></p>
+  </section>
+
+  <section class="grid g2" style="margin-top:16px">
+    <div class="full"><h3 style="margin-top:0">Com es classifica</h3>
+      <p>Cada tema és un fitxer públic amb les paraules que el defineixen i les excepcions revisades a mà. Un ajut entra en un tema si el seu objecte hi encaixa. Si en trobes un de mal posat, es corregeix al fitxer i es veu a tothom.</p>
+      <ul id="fitxers"></ul></div>
+    <div class="full"><h3 style="margin-top:0">D'on surt</h3><div id="font"></div></div>
+  </section>
+</main>
+<script src="../assets/comu.js"></script>
+<script src="../assets/ajuts.js"></script>
+</body>
+</html>

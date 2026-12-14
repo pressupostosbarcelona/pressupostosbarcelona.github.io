@@ -1,0 +1,65 @@
+{
+  "nom": "Bicicleta",
+  "descripcio": "Subvencions i transferències de l'Ajuntament que tenen la bicicleta com a objecte.",
+  "_com_funciona": "Cada ajut es compara amb l'objecte declarat (el text 'Objecte'), en minúscules i sense accents. Entra al tema si encaixa amb alguna categoria i amb cap 'excloure'. Va a la primera categoria que encaixa. 'excloure_codis' treu ajuts concrets pel codi de subvenció; 'categoria_codis' n'obliga la categoria.",
+  "categories": [
+    {
+      "id": "compra",
+      "nom": "Ajuts per comprar bicicleta",
+      "patrons": [
+        "(compra|adquisicio|adquirir)\\b.*\\bbici",
+        "ajuts?\\b.*\\bbicicleta (electrica|de carrega)"
+      ]
+    },
+    {
+      "id": "curses",
+      "nom": "Curses ciclistes (esport)",
+      "patrons": [
+        "volta ciclista",
+        "vuelta ciclista",
+        "cursa de bicicletes",
+        "tour de france"
+      ]
+    },
+    {
+      "id": "estudis",
+      "nom": "Estudis i recomptes",
+      "patrons": [
+        "^(?=.*\\b(analisi|anaisis|recompte|estudi)).*\\bbici"
+      ]
+    },
+    {
+      "id": "infra",
+      "nom": "Carrils i aparcaments",
+      "patrons": [
+        "carril bici",
+        "aparcament.*bici",
+        "park ?& ?bike"
+      ]
+    },
+    {
+      "id": "economia",
+      "nom": "Economia i ocupació",
+      "patrons": [
+        "(ocupacio|formacio professional|economia|cooperativa|marketing|sector).*\\bbici",
+        "\\bbici.*(ocupacio|economia|cooperativa|marketing|reutilitzacio)",
+        "reutilitzacio.*\\bbici"
+      ]
+    },
+    {
+      "id": "promocio",
+      "nom": "Promoció, educació i civisme",
+      "patrons": [
+        "\\bbici",
+        "ciclist",
+        "ciclisme",
+        "bicibus"
+      ]
+    }
+  ],
+  "excloure": [
+    "club ciclista.*(nadal|sopar)"
+  ],
+  "excloure_codis": [],
+  "categoria_codis": {}
+}
