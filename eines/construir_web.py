@@ -103,6 +103,7 @@ def main() -> int:
     part = {}
     total = {"ini": defaultdict(int), "exe": defaultdict(int)}
     linies = defaultdict(lambda: defaultdict(int))   # codi -> any -> nombre de línies
+    economica = defaultdict(dict)                   # codi econòmic -> any -> text
     descartades = []    # files amb codis no vàlids: compten al total però no es classifiquen
 
     with open(NET / "despeses.csv", encoding="utf-8", newline="") as f:
@@ -121,6 +122,9 @@ def main() -> int:
                     and all(len(r[nv]) == n for n, nv in enumerate(NIVELLS, start=1))):
                 descartades.append({"any": a, "fitxer": r["font_fitxer"], "fila": int(r["font_fila"])})
                 continue
+            for nv in ("capitol", "article", "concepte"):
+                if r[nv].isdigit():
+                    economica[r[nv]][a] = r[nv + "_text"].strip()
             for nv in NIVELLS:
                 codi = r[nv]
                 noms.setdefault(codi, (nv, {}))[1][a] = r[nv + "_text"].strip()
@@ -165,12 +169,17 @@ def main() -> int:
 
     # Partides (subprograma × subconcepte × orgànic).
     for p in part.values():
-        p["n"] = f'{bon_nom(p.pop("sc"))} · {bon_nom(p.pop("og"))}'
+        p["n"] = bon_nom(p.pop("sc"))
+        p["o"] = bon_nom(p.pop("og"))
     claus = sorted(part)
-    partides = {"k": claus, "n": [], "ini": [], "exe": [], "r": []}
+    organs = sorted({p["o"] for p in part.values()})
+    idx_organ = {o: i for i, o in enumerate(organs)}
+    # n: nom del subconcepte; o: índex a "on" (nom de l'òrgan gestor).
+    partides = {"k": claus, "n": [], "o": [], "on": organs, "ini": [], "exe": [], "r": []}
     for k in claus:
         p = part[k]
         partides["n"].append(p["n"])
+        partides["o"].append(idx_organ[p["o"]])
         for t in ("ini", "exe"):
             partides[t].append([v if (v is not None and pub[t].get(ANYS[i], False)) else None
                                 for i, v in enumerate(p[t])])
@@ -202,7 +211,7 @@ def main() -> int:
                                 tot[t][i] = (tot[t][i] or 0) + p[t][i]
                         break
             if regles:
-                linies.append({"k": k, "n": p["n"], "regles": sorted(regles), **sel, "r": p["r"]})
+                linies.append({"k": k, "n": f'{p["n"]} · {p["o"]}', "regles": sorted(regles), **sel, "r": p["r"]})
         for t in ("ini", "exe"):                # un any publicable sense cap línia val 0, no null
             tot[t] = [(0 if v is None and pub[t].get(a, False) and (a in fitxer_any) else v)
                       for a, v in zip(ANYS, tot[t])]
@@ -234,6 +243,7 @@ def main() -> int:
         "ipc_fonts": llegeix_csv(CONFIG / "ipc.csv"),
         "fitxers": fitxers,
         "font_executat": verif.get("font_executat"),
+        "economica": {c: bon_nom(v) for c, v in sorted(economica.items())},
         "quadratura": quadratura,
         "sense_classificar": descartades,
         "cistelles": cistelles,

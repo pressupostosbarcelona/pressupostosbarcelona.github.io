@@ -32,6 +32,8 @@ async function partides() {
   return P;
 }
 
+const nomPartida = i => `${P.n[i]} · ${P.on[P.o[i]]}`;
+
 /* Un identificador pot ser: codi de programa (1 a 5 xifres), partida "subprograma.subconcepte.organic",
    cistella de referència (lletres) o una suma de tots aquests amb "+". */
 function tipusId(id) {
@@ -52,7 +54,7 @@ async function serie(id) {
   if (t === 'partida') {
     await partides(); const i = PIDX.get(id); if (i == null) return null;
     const [sp, sc, og] = id.split('.');
-    return { id, n: P.n[i], codi: `${sp} · ${sc} · ${og}`, tipus: 'Partida', ini: P.ini[i], exe: P.exe[i], r: P.r[i] };
+    return { id, n: nomPartida(i), codi: `${sp} · ${sc} · ${og}`, tipus: 'Partida', ini: P.ini[i], exe: P.exe[i], r: P.r[i] };
   }
   const c = R.cistelles.find(c => c.id === id);
   return c && { id, n: c.nom, codi: 'cistella', tipus: 'Cistella', ini: c.ini, exe: c.exe, c };
@@ -199,7 +201,7 @@ function cercador(inp, res, tria) {
     if (q.length >= 3) {
       await partides(); if (ultima !== q) return;
       const ph = [];
-      for (let i = 0; i < P.k.length && ph.length < 60; i++) if (P.k[i].startsWith(q) || norm(P.n[i]).includes(nq)) ph.push({ id: P.k[i], n: P.n[i], c: P.k[i].replaceAll('.', ' · '), t: 'Partida' });
+      for (let i = 0; i < P.k.length && ph.length < 60; i++) if (P.k[i].startsWith(q) || norm(nomPartida(i)).includes(nq)) ph.push({ id: P.k[i], n: nomPartida(i), c: P.k[i].replaceAll('.', ' · '), t: 'Partida' });
       pinta(hits.concat(ph));
     }
   };
@@ -213,8 +215,102 @@ function cercador(inp, res, tria) {
   document.addEventListener('click', e => { if (!e.target.closest('.cerca')) res.classList.remove('on'); });
 }
 
+/* ---------- desglossament fins a la partida ---------- */
+/* Partides que formen un element: programa (prefix de codi), cistella (les seves línies) o suma amb "+". */
+async function partidesDe(id) {
+  await partides();
+  const fes = (k, i, ini, exe) => { const [sp, sc, og] = k.split('.');
+    return { k, sp, sc, og, n: P.n[i], o: P.on[P.o[i]], s: E[sp]?.n || '', ini, exe, r: P.r[i] }; };
+  const vist = new Map();
+  for (const part of id.split('+')) {
+    if (/^\d{1,5}$/.test(part)) P.k.forEach((k, i) => { if (k.startsWith(part) && !vist.has(k)) vist.set(k, fes(k, i, P.ini[i], P.exe[i])); });
+    else if (/^\d{5}\.\d+\.\d+$/.test(part)) { const i = PIDX.get(part); if (i != null && !vist.has(part)) vist.set(part, fes(part, i, P.ini[i], P.exe[i])); }
+    else { const c = R.cistelles.find(c => c.id === part);
+      c?.linies.forEach(l => { const i = PIDX.get(l.k); if (i != null && !vist.has(l.k)) vist.set(l.k, fes(l.k, i, l.ini, l.exe)); }); }
+  }
+  return [...vist.values()];
+}
+const COLS_D = ['#00807d', '#45ddd3', '#12201a', '#8a908c', '#7fe6de', '#5d6460', '#2a8f6a', '#c9d2cd'];
+const sparkMini = v => { const p = v.map((x, i) => x == null ? null : [i, x]).filter(Boolean); if (p.length < 2) return '<svg></svg>';
+  const mx = Math.max(...p.map(q => q[1]), 1), n = v.length - 1; let d = '', a = null;
+  for (const [i, x] of p) { d += `${a != null && i === a + 1 ? 'L' : 'M'}${i / n * 110},${24 - Math.max(0, x) / mx * 22} `; a = i; }
+  return `<svg viewBox="0 0 110 26" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--green)" stroke-width="1.8"/></svg>`; };
+/* Pinta el bloc dins d'el. opcions.tipus: funció que retorna 'ini' o 'exe' si la pàgina ja en té un selector. */
+async function desglossament(el, id, opcions = {}) {
+  el.innerHTML = '<p class="carrega">Carregant el desglossament…</p>';
+  await base();
+  const ps = await partidesDe(id);
+  if (!ps.length) { el.innerHTML = ''; return; }
+  const st = el._st ||= { gr: 'eco', tp: 'exe', any: null, f: '' };
+  const pref = `d${Math.random().toString(36).slice(2, 7)}`;
+  el.innerHTML = `<h3>Desglossament fins a la partida</h3>
+    <p class="faint">En què es gasta, fins al nivell més detallat que publica l'Ajuntament. Clica un grup per desplegar-lo.</p>
+    <div class="ctl"><div><label>Agrupar per</label><div class="seg" data-c="gr"></div></div>
+    ${opcions.tipus ? '' : '<div><label>Què</label><div class="seg" data-c="tp"></div></div>'}
+    <div><label for="${pref}a">Any</label><select id="${pref}a" class="btn"></select></div></div>
+    <div class="cerca" style="max-width:520px"><input type="search" id="${pref}f" placeholder="Filtra partides pel nom: contracte, subvenció, obres…" aria-label="Filtra partides"></div>
+    <div class="pila"></div><div class="llegenda"></div><p class="faint resum" style="margin-top:10px"></p><div class="llista"></div>
+    <div class="ctl"><button class="btn csv">Descarregar aquest desglossament (CSV)</button></div>
+    <p class="faint">El nom de cada partida és el que publica l'Ajuntament. Quan paga un contracte o transfereix diners a un ens (ICUB, Consorci de Normalització Lingüística, BIMSA…), es veu aquesta línia però no en què es gasta a dins.</p>`;
+  const sel = el.querySelector('select'), inp = el.querySelector('input');
+  sel.innerHTML = R.anys.map(a => `<option>${a}</option>`).join('');
+  inp.value = st.f;
+  const seg = (k, opts) => { const b = el.querySelector(`.seg[data-c="${k}"]`); if (!b) return;
+    b.innerHTML = opts.map(([a, n]) => `<button data-k="${a}" class="${st[k] === a ? 'on' : ''}">${n}</button>`).join('');
+    b.onclick = e => { const x = e.target.closest('button'); if (x) { st[k] = x.dataset.k; pinta(); } }; };
+  const eco = c => `${c} · ${R.economica[c] || ''}`;
+  const claus = p => { const c = p.sc[0], co = p.sc.slice(0, 3);
+    if (st.gr === 'eco') return [[c, eco(c)], [co, eco(co)]];
+    if (st.gr === 'org') return [[p.o, p.o], [c, eco(c)]];
+    return [[p.sp, `${p.sp} · ${p.s}`], [c, eco(c)]]; };
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let files = [];
+  function pinta() {
+    const tp = opcions.tipus ? opcions.tipus() : st.tp;
+    if (st.any == null || !ps.some(p => p[tp][R.anys.indexOf(st.any)] != null)) {
+      const ult = R.anys.map((_, i) => i).filter(i => ps.some(p => p[tp][i])).pop(); st.any = R.anys[ult ?? R.anys.length - 1]; }
+    sel.value = st.any;
+    seg('gr', [['eco', 'Tipus de despesa'], ['org', 'Qui la gestiona'], ['prog', 'Programa']]);
+    seg('tp', [['ini', 'Pressupostat'], ['exe', 'Executat']]);
+    const i = R.anys.indexOf(+st.any), f = norm(st.f);
+    const fil = ps.filter(p => p[tp][i] && (!f || norm(`${p.n} ${p.o} ${p.s} ${p.k}`).includes(f)));
+    const arbre = new Map(); let tot = 0;
+    for (const p of fil) {
+      const v = p[tp][i]; tot += v; const [[k1, n1], [k2, n2]] = claus(p);
+      if (!arbre.has(k1)) arbre.set(k1, { n: n1, v: 0, s: Array(R.anys.length).fill(null), c: new Map() });
+      const g = arbre.get(k1); g.v += v;
+      if (!g.c.has(k2)) g.c.set(k2, { n: n2, v: 0, s: Array(R.anys.length).fill(null), p: [] });
+      const h = g.c.get(k2); h.v += v; h.p.push(p);
+      p[tp].forEach((x, j) => { if (x != null) { g.s[j] = (g.s[j] || 0) + x; h.s[j] = (h.s[j] || 0) + x; } });
+    }
+    const gs = [...arbre.values()].sort((a, b) => b.v - a.v);
+    files = fil;
+    const pc = v => tot ? nf(v / tot * 100, 1) + '%' : '';
+    el.querySelector('.resum').textContent = tot ? `${euros(tot)} ${tp === 'ini' ? 'pressupostats' : 'executats'} el ${st.any} en ${fil.length} ${fil.length === 1 ? 'partida' : 'partides'}${f ? ' que coincideixen amb el filtre' : ''}.`
+      : (R.motius[tp]?.[st.any] ? `Sense dades publicables el ${st.any}: ${R.motius[tp][st.any]}` : `Cap partida amb import el ${st.any}${f ? ' que coincideixi amb el filtre' : ''}.`);
+    el.querySelector('.pila').innerHTML = tot ? gs.map((g, j) => `<div style="width:${Math.max(0, g.v) / tot * 100}%;background:${COLS_D[j % 8]}" title="${esc(g.n)}"></div>`).join('') : '';
+    el.querySelector('.llegenda').innerHTML = gs.slice(0, 6).map((g, j) => `<span><i style="background:${COLS_D[j % 8]}"></i>${esc(g.n)} · ${pc(g.v)}</span>`).join('');
+    const fila = (cls, n, v, s) => `<div class="dfila ${cls}"><span>${n}</span><span class="n">${euros(v)}</span><span class="n pc faint">${pc(v)}</span>${sparkMini(s)}</div>`;
+    el.querySelector('.llista').innerHTML = gs.map((g, j) => `<div class="dg ${j === 0 ? 'obert' : ''}">${fila('d1', `<span class="tw">▸</span>${esc(g.n)}`, g.v, g.s)}<div class="dsub">${[...g.c.values()].sort((a, b) => b.v - a.v).map((h, k) =>
+      `<div class="${j === 0 && k === 0 ? 'obert' : ''}">${fila('d2', `<span class="tw">▸</span>${esc(h.n)}`, h.v, h.s)}<div class="dsub">${h.p.sort((a, b) => b[tp][i] - a[tp][i]).map(p =>
+        `<div class="dfila d3"><span>${esc(p.n)}<small>Programa: ${esc(p.s)} · Gestiona: ${esc(p.o)} · codi ${p.sp}·${p.sc}·${p.og} · <button class="font" data-font="${esc(p.k)}|${st.any}|${tp}">font</button> · <a href="${ARREL}comparar/?a=${encodeURIComponent(p.k)}">comparar</a></small></span><span class="n">${euros(p[tp][i])}</span><span class="n pc faint">${pc(p[tp][i])}</span>${sparkMini(p[tp])}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+  }
+  el.querySelector('.llista').addEventListener('click', e => { const r = e.target.closest('.d1,.d2'); if (r && !e.target.closest('a,button')) r.parentElement.classList.toggle('obert'); });
+  sel.onchange = () => { st.any = +sel.value; pinta(); };
+  inp.oninput = () => { st.f = inp.value; pinta(); };
+  el.querySelector('.csv').onclick = () => {
+    const tp = opcions.tipus ? opcions.tipus() : st.tp, q = v => `"${String(v ?? '').replaceAll('"', '""')}"`;
+    const cap = ['subprograma', 'nom_subprograma', 'subconcepte', 'nom_subconcepte', 'organic', 'nom_organic', ...R.anys.map(a => `${tp === 'ini' ? 'pressupostat' : 'executat'}_${a}`)];
+    const txt = [cap.join(','), ...files.map(p => [p.sp, q(p.s), p.sc, q(p.n), p.og, q(p.o), ...p[tp].map(v => v == null ? '' : (v / 100).toFixed(2))].join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/csv' }));
+    a.download = `desglossament-${id.replaceAll('+', '_')}-${tp === 'ini' ? 'pressupostat' : 'executat'}.csv`; a.click();
+  };
+  el._pinta = pinta;
+  pinta();
+}
+
 function darrerAny(t) { const v = R.total[t]; for (let i = v.length - 1; i >= 0; i--) if (v[i] != null) return i; return -1; }
 
 marc();
-window.PB = { ARREL, REPO, $, esc, nf, base, partides, serie, euros, MESURES, mesuraDisponible, aplica, format, COLORS, linies, barresAnys, sparkline, cercador, darrerAny, NIVELL, get R() { return R; }, get E() { return E; } };
+window.PB = { ARREL, REPO, $, esc, nf, base, partides, serie, euros, MESURES, mesuraDisponible, aplica, format, COLORS, linies, barresAnys, sparkline, cercador, darrerAny, NIVELL, desglossament, get R() { return R; }, get E() { return E; } };
 })();

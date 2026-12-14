@@ -29,11 +29,12 @@
     <div class="full"><ul class="arbre" id="arbre"><li class="carrega">Carregant…</li></ul></div>
     <div class="full" id="fitxa"></div>
   </div>
+  <div class="full" id="det" style="margin-top:16px"></div>
 </main>
 <script src="../assets/comu.js"></script>
 <script>
 {
-const { $, esc, euros, nf, base, partides, serie, barresAnys, darrerAny, NIVELL, ARREL } = PB;
+const { $, esc, euros, base, serie, barresAnys, darrerAny, ARREL } = PB;
 let fills = {};
 const node = c => `<li class="tanca" data-c="${c}"><button data-c="${c}"><span>${esc(PB.E[c].n)}</span><code>${c}</code></button>${fills[c] ? '<ul></ul>' : ''}</li>`;
 function obre(c) {
@@ -52,20 +53,11 @@ async function fitxa(id) {
     <div class="kpis"><div class="kpi"><span>Pressupostat ${PB.R.anys[ii]}</span><b>${euros(s.ini[ii])}</b></div><div class="kpi"><span>Executat ${PB.R.anys[ie]}</span><b>${euros(s.exe[ie])}</b></div></div>
     <div class="bars" id="fb"></div>
     <div class="llegenda"><span><i style="background:var(--line)"></i>Pressupostat</span><span><i style="background:var(--green)"></i>Executat</span></div>
-    <div class="ctl"><a class="btn pri" href="${ARREL}comparar/?a=${encodeURIComponent(id)}">Comparar</a></div>
-    <div id="det"></div>`;
+    <div class="ctl"><a class="btn pri" href="${ARREL}comparar/?a=${encodeURIComponent(id)}">Comparar</a></div>`;
   barresAnys($('fb'), id, s.ini, s.exe);
-  const llista = (t, rows) => rows.length ? `<h3 style="margin-top:20px">${t}</h3><div class="scroll"><table><tr><th>Nom</th><th class="n">Executat ${PB.R.anys[ie]}</th></tr>${rows.map(r => `<tr><td><button class="font" style="text-align:left;color:var(--ink);text-decoration:none" data-obre="${esc(r.id)}">${esc(r.n)}</button> <span class="faint">${esc(r.c)}</span></td><td class="n">${r.v == null ? '—' : `<button class="font" data-font="${esc(r.id)}|${PB.R.anys[ie]}|exe">${euros(r.v)}</button>`}</td></tr>`).join('')}</table></div>` : '';
-  if (s.e && s.e.nv < 5) $('det').innerHTML = llista('Conté', (fills[id] || []).map(c => ({ id: c, n: PB.E[c].n, c, v: PB.E[c].exe[ie] })));
-  if (s.e && s.e.nv === 5) {
-    const P = await partides();
-    const rows = P.k.map((k, i) => k.startsWith(id + '.') ? { id: k, n: P.n[i], c: k.split('.').slice(1).join(' · '), v: P.exe[i][ie], a: P.exe[i].some(v => v != null) || P.ini[i].some(v => v != null) } : null).filter(Boolean);
-    rows.sort((a, b) => (b.v || 0) - (a.v || 0));
-    $('det').innerHTML = llista('Partides (subconcepte · orgànic)', rows);
-  }
+  $('det').hidden = !s.e; if (s.e) PB.desglossament($('det'), id);
 }
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-obre]'); if (o) { fitxa(o.dataset.obre); return; }
   const b = e.target.closest('#arbre button'); if (!b) return;
   const li = b.parentElement;
   if (li.querySelector(':scope>ul')) { if (li.classList.contains('tanca')) obre(b.dataset.c); else li.classList.add('tanca'); }

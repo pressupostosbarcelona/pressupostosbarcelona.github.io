@@ -95,3 +95,16 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:28px;fon
 .carrega{color:var(--faint);padding:20px 0}
 @media(max-width:600px){table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.chip,.btn{transition:background .15s}}
+.pila{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:14px 0 6px;background:var(--tile)}
+.pila div{height:100%;border-right:2px solid var(--sheet)}
+.dg{border-top:1px solid var(--line)}
+.dfila{display:grid;grid-template-columns:minmax(0,1fr) 110px 60px 110px;gap:10px;align-items:center;padding:9px 6px;font-size:15px}
+.dfila .n{text-align:right;font-variant-numeric:tabular-nums}
+.dfila svg{width:110px;height:26px}
+.d1{font-weight:600;cursor:pointer}.d2{padding-left:22px;cursor:pointer}.d3{padding-left:44px;font-size:14px}
+.d1:hover,.d2:hover{background:var(--tile);border-radius:8px}
+.d3 small{display:block;color:var(--faint);font-size:13px}
+.tw{display:inline-block;width:1em;color:var(--faint)}
+.dsub{display:none}.obert>.dsub{display:block}
+@media(max-width:640px){.dfila{grid-template-columns:minmax(0,1fr) 92px}.dfila .pc,.dfila svg{display:none}.d2{padding-left:12px}.d3{padding-left:22px}}
+.obert>.dfila .tw{transform:rotate(90deg)}

@@ -44,6 +44,7 @@
     </div>
   </div>
   <div class="full" style="margin-top:16px"><h3>Les xifres</h3><p class="faint">Clica una xifra per veure'n la font.</p><div class="scroll"><table id="taula"></table></div></div>
+  <div class="full" style="margin-top:16px"><div class="ctl" style="margin-top:0"><div><label>Desglossar</label><div class="seg" id="dsel"></div></div></div><div id="desg"></div></div>
 </main>
 <script src="../assets/comu.js"></script>
 <script>
@@ -102,7 +103,14 @@ async function pinta() {
   $('taula').innerHTML = `<tr><th>Any</th>${dades.map((d, j) => `<th class="n" style="color:${COLORS[j]}">${esc(d.n)}</th>`).join('')}</tr>` +
     R.anys.map((a, i) => `<tr><td>${a}</td>${dades.map(d => `<td class="n">${d.v[i] == null ? '—' : `<button class="font" data-font="${esc(d.id)}|${a}|${st.t}">${format(d.v[i], st.m)}</button>`}</td>`).join('')}</tr>`).join('');
   history.replaceState(null, '', enllac());
+  if (!S.some(s => s.id === dsel)) dsel = S.find(s => !s.r)?.id;
+  $('dsel').innerHTML = S.filter(s => !s.r).map(s => `<button data-k="${esc(s.id)}" class="${s.id === dsel ? 'on' : ''}">${esc(s.n)}</button>`).join('');
+  $('dsel').parentElement.parentElement.parentElement.hidden = !dsel;
+  if (dsel && dsel !== dfet) { dfet = dsel; PB.desglossament($('desg'), dsel, { tipus: () => st.t }); }
+  else if (dsel) $('desg')._pinta?.();
 }
+let dsel = null, dfet = null;
+$('dsel').onclick = e => { const b = e.target.closest('button'); if (b) { dsel = b.dataset.k; pinta(); } };
 $('chips').onclick = e => { const b = e.target.closest('[data-treu]'); if (b) { st.sel = st.sel.filter(x => x !== b.dataset.treu); pinta(); } };
 $('any').onchange = e => { st.any = +e.target.value; pinta(); };
 $('copia').onclick = async () => { try { await navigator.clipboard.writeText(location.href); say('Enllaç copiat'); } catch { say('Copia l\'adreça de la barra del navegador'); } };
