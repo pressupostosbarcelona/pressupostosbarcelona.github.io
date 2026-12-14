@@ -1,0 +1,737 @@
+{
+  "font_executat": "dades/originals/evolucio-despeses-per-capitols/c373654aaa2c_2025_od04_evolucio-despeses-per-capitols.csv",
+  "anys": {
+    "2016": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "2702.366",
+        "total_oficial_meur": "2702.5",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "399.652",
+            "oficial_meur": "399.7",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "570.796",
+            "oficial_meur": "570.8",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "18.495",
+            "oficial_meur": "18.5",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1104.503",
+            "oficial_meur": "1104.5",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "370.572",
+            "oficial_meur": "370.6",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "64.594",
+            "oficial_meur": "64.6",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "16.598",
+            "oficial_meur": "16.6",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "157.156",
+            "oficial_meur": "157.2",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "2455.941",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 6730.38,
+        "quadra": false
+      }
+    },
+    "2017": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "2672.092",
+        "total_oficial_meur": "2672.2",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "374.672",
+            "oficial_meur": "374.7",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "607.479",
+            "oficial_meur": "607.5",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "17.592",
+            "oficial_meur": "17.6",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1102.558",
+            "oficial_meur": "1102.6",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "355.036",
+            "oficial_meur": "355",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "67.572",
+            "oficial_meur": "67.6",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "19.489",
+            "oficial_meur": "19.5",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "127.694",
+            "oficial_meur": "127.7",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "2736.184",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2018": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "2663.265",
+        "total_oficial_meur": "2663.1",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "395.949",
+            "oficial_meur": "395.9",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "574.634",
+            "oficial_meur": "574.6",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "11.908",
+            "oficial_meur": "11.9",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1194.116",
+            "oficial_meur": "1194.1",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "345.428",
+            "oficial_meur": "345.4",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "67.412",
+            "oficial_meur": "67.4",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "22.195",
+            "oficial_meur": "22.2",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "51.623",
+            "oficial_meur": "51.6",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "2739.958",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2019": {
+      "executat": {
+        "quadra": false,
+        "total_dades_meur": "68.097",
+        "total_oficial_meur": "2661.4",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "28.823",
+            "oficial_meur": "415.4",
+            "quadra": false
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "0.696",
+            "oficial_meur": "571.6",
+            "quadra": false
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "0.049",
+            "oficial_meur": "18.1",
+            "quadra": false
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "37.448",
+            "oficial_meur": "1228.7",
+            "quadra": false
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "0.000",
+            "oficial_meur": "330",
+            "quadra": false
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "0.000",
+            "oficial_meur": "17.5",
+            "quadra": false
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "0.000",
+            "oficial_meur": "22.9",
+            "quadra": false
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "1.081",
+            "oficial_meur": "57.2",
+            "quadra": false
+          }
+        ],
+        "publicable": false,
+        "motiu": "El CSV d'Open Data BCN del 2019 és una foto de principi d'any (obligat 68 M€ de 2.661 M€ liquidats). Cal treure l'executat de la liquidació oficial en PDF."
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "2647.477",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 11873290.57,
+        "quadra": false
+      }
+    },
+    "2020": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "2750.516",
+        "total_oficial_meur": "2750.6",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "425.076",
+            "oficial_meur": "425.1",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "582.381",
+            "oficial_meur": "582.4",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "14.022",
+            "oficial_meur": "14",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1310.540",
+            "oficial_meur": "1310.5",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "275.564",
+            "oficial_meur": "275.6",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "40.260",
+            "oficial_meur": "40.3",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "19.799",
+            "oficial_meur": "19.8",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "82.874",
+            "oficial_meur": "82.9",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3033.570",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2021": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "2969.875",
+        "total_oficial_meur": "2970.0",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "449.816",
+            "oficial_meur": "449.8",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "567.262",
+            "oficial_meur": "567.3",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "12.071",
+            "oficial_meur": "12.1",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1317.001",
+            "oficial_meur": "1317",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "415.952",
+            "oficial_meur": "416",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "95.206",
+            "oficial_meur": "95.2",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "18.160",
+            "oficial_meur": "18.2",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "94.406",
+            "oficial_meur": "94.4",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3253.262",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2022": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "3185.041",
+        "total_oficial_meur": "3185.2",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "479.149",
+            "oficial_meur": "479.1",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "654.759",
+            "oficial_meur": "654.8",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "12.111",
+            "oficial_meur": "12.1",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1428.555",
+            "oficial_meur": "1428.6",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "399.486",
+            "oficial_meur": "399.5",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "119.059",
+            "oficial_meur": "119.1",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "7.558",
+            "oficial_meur": "7.6",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "84.365",
+            "oficial_meur": "84.4",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3406.225",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2023": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "3383.951",
+        "total_oficial_meur": "3384.0",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "518.791",
+            "oficial_meur": "518.8",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "692.032",
+            "oficial_meur": "692",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "21.454",
+            "oficial_meur": "21.5",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1520.866",
+            "oficial_meur": "1520.9",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "493.105",
+            "oficial_meur": "493.1",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "91.029",
+            "oficial_meur": "91",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "1.682",
+            "oficial_meur": "1.7",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "44.993",
+            "oficial_meur": "45",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3595.871",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2024": {
+      "executat": {
+        "quadra": false,
+        "total_dades_meur": "3646.517",
+        "total_oficial_meur": "3643.7",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "551.366",
+            "oficial_meur": "551.4",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "736.170",
+            "oficial_meur": "736.2",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "31.556",
+            "oficial_meur": "31.6",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1612.170",
+            "oficial_meur": "1612.2",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "512.281",
+            "oficial_meur": "512.3",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "145.175",
+            "oficial_meur": "142.2",
+            "quadra": false
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "5.269",
+            "oficial_meur": "5.3",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "52.529",
+            "oficial_meur": "52.5",
+            "quadra": true
+          }
+        ],
+        "publicable": false,
+        "motiu": "Diferència de 2,8 M€ entre el CSV i el total liquidat oficial (OD04). Pendent d'investigar."
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3806.970",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    },
+    "2025": {
+      "executat": {
+        "quadra": true,
+        "total_dades_meur": "3751.743",
+        "total_oficial_meur": "3751.8",
+        "capitols": [
+          {
+            "capitol": "1",
+            "dades_meur": "563.363",
+            "oficial_meur": "563.4",
+            "quadra": true
+          },
+          {
+            "capitol": "2",
+            "dades_meur": "753.429",
+            "oficial_meur": "753.4",
+            "quadra": true
+          },
+          {
+            "capitol": "3",
+            "dades_meur": "24.585",
+            "oficial_meur": "24.6",
+            "quadra": true
+          },
+          {
+            "capitol": "4",
+            "dades_meur": "1652.309",
+            "oficial_meur": "1652.3",
+            "quadra": true
+          },
+          {
+            "capitol": "5",
+            "dades_meur": "0.000",
+            "oficial_meur": "0",
+            "quadra": true
+          },
+          {
+            "capitol": "6",
+            "dades_meur": "572.029",
+            "oficial_meur": "572",
+            "quadra": true
+          },
+          {
+            "capitol": "7",
+            "dades_meur": "82.401",
+            "oficial_meur": "82.4",
+            "quadra": true
+          },
+          {
+            "capitol": "8",
+            "dades_meur": "9.458",
+            "oficial_meur": "9.5",
+            "quadra": true
+          },
+          {
+            "capitol": "9",
+            "dades_meur": "94.169",
+            "oficial_meur": "94.2",
+            "quadra": true
+          }
+        ],
+        "publicable": true
+      },
+      "inicial": {
+        "estat": "sense referència",
+        "total_dades_meur": "3663.289",
+        "publicable": true
+      },
+      "coherencia": {
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
+      }
+    }
+  }
+}
