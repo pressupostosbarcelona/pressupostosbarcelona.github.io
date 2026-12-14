@@ -5,7 +5,7 @@ on:
     - cron: "30 6 5 * *"   # el dia 5 de cada mes, després de les dades del pressupost
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-l7oll7]
+    branches: [main]
     paths: ["config/temes/**", "eines/descarregar_ajuts.py", "eines/construir_ajuts.py", ".github/workflows/ajuts.yml"]
 
 permissions:

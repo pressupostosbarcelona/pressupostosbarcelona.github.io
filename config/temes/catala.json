@@ -24,7 +24,6 @@
       "patrons": [
         "normalitzacio linguistica",
         "formacio (en llengua catalana|linguistica)",
-        "alfabetitzacio",
         "voluntariat (per la llengua|sociolinguistic)",
         "practica linguistica",
         "biblioteques.*llengua catalana",
@@ -34,7 +33,10 @@
         "us oral del catala",
         "promocio del catala",
         "competencies linguistica",
-        "\\baprenem\\b.*catala"
+        "\\baprenem\\b.*catala",
+        "alfabetitzacio linguistica",
+        "llengu\\w*\\b.*alfabetitzacio",
+        "alfabetitzacio\\b.*llengu"
       ]
     },
     {

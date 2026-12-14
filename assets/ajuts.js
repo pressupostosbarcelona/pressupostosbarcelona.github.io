@@ -38,7 +38,7 @@ function desaUrl() {
 function opcions(sel, val) {
   sel.innerHTML = `<option value="tot">Totes les subvencions</option>` + D.temes.map(t =>
     `<optgroup label="${esc(t.nom)}"><option value="${t.id}">${esc(t.nom)} (tot el tema)</option>${t.categories.map(c =>
-      `<option value="${t.id}.${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
+      `<option value="${t.id}.${c.id}">${esc(t.nom)}: ${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   sel.value = val;
 }
 function compara() {
