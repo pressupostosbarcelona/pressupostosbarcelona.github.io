@@ -1,0 +1,214 @@
+{
+  "fitxers": {
+    "pressupost-despeses/60b0e2f7-9f03-4bab-897e-9f760fe014b9": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "60b0e2f7-9f03-4bab-897e-9f760fe014b9",
+      "any": 2025,
+      "versions": [
+        {
+          "sha256": "9b8b206c526cc89053474b6402ea65a922b95505c5deb4617025d0169c9cbf07",
+          "bytes": 2398324,
+          "fitxer": "dades/originals/pressupost-despeses/9b8b206c526c_2025_od14_pressupost-despeses.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2026-06-09T11:44:58.180547"
+        }
+      ],
+      "nom": "2025_OD14_pressupost-despeses.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/60b0e2f7-9f03-4bab-897e-9f760fe014b9/download/2025_od14_pressupost-despeses.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2026-06-09T11:44:58.180547",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/3d17980c-bbbe-47b9-81bd-745fa81e61a4": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "3d17980c-bbbe-47b9-81bd-745fa81e61a4",
+      "any": 2024,
+      "versions": [
+        {
+          "sha256": "8cd7d57f8f94da341201c6d8e99c2379446b2906a9dfe748c227e36e1f3a5225",
+          "bytes": 2368563,
+          "fitxer": "dades/originals/pressupost-despeses/8cd7d57f8f94_2024_od14_pressupost-despeses.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2025-12-03T13:25:33.692748"
+        }
+      ],
+      "nom": "2024_OD14_pressupost-despeses.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/3d17980c-bbbe-47b9-81bd-745fa81e61a4/download/2024_od14_pressupost-despeses.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2025-12-03T13:25:33.692748",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/da2dfb3b-e1b9-496e-ba45-8224568d2fb8": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "da2dfb3b-e1b9-496e-ba45-8224568d2fb8",
+      "any": 2023,
+      "versions": [
+        {
+          "sha256": "23744fb6a28191f96f2172e6dd1afb328e02678a60e1f04902ba5e0dc99231f3",
+          "bytes": 2390859,
+          "fitxer": "dades/originals/pressupost-despeses/23744fb6a281_2023_od14_pressupost_despeses.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2024-04-16T08:54:01.344527"
+        }
+      ],
+      "nom": "2023_OD14_pressupost_despeses.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/da2dfb3b-e1b9-496e-ba45-8224568d2fb8/download/2023_od14_pressupost_despeses.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2024-04-16T08:54:01.344527",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/abf10e9a-3f76-498a-ac70-d0578b64cc34": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "abf10e9a-3f76-498a-ac70-d0578b64cc34",
+      "any": 2022,
+      "versions": [
+        {
+          "sha256": "1f6521329a8ffbf1369dc1346b7a87729265aa005d210eab9e1ca7cb464ba360",
+          "bytes": 2746068,
+          "fitxer": "dades/originals/pressupost-despeses/1f6521329a8f_2022_od14_pressupost_desp.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2023-12-14T09:48:40.931927"
+        }
+      ],
+      "nom": "2022_od14_pressupost_desp.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/abf10e9a-3f76-498a-ac70-d0578b64cc34/download/2022_od14_pressupost_desp.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2023-12-14T09:48:40.931927",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/5cb32336-896f-4174-9ad8-e8a1598bb738": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "5cb32336-896f-4174-9ad8-e8a1598bb738",
+      "any": 2021,
+      "versions": [
+        {
+          "sha256": "c18ec1cf8b2266ac5e6201ea15c9dee75a1c966857429d4dfc2ca5bd7ebca07d",
+          "bytes": 2766971,
+          "fitxer": "dades/originals/pressupost-despeses/c18ec1cf8b22_2021_od14_pressupost_desp.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2022-05-04T06:41:17.226123"
+        }
+      ],
+      "nom": "2021_OD14_pressupost_desp.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/5cb32336-896f-4174-9ad8-e8a1598bb738/download/2021_od14_pressupost_desp.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2022-05-04T06:41:17.226123",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/0c0aa898-977f-4136-9b5c-26bf26e66fb4": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "0c0aa898-977f-4136-9b5c-26bf26e66fb4",
+      "any": 2020,
+      "versions": [
+        {
+          "sha256": "b193136651b04b246c4b8920e686813b6235e98fac19e1cdcecbe5df57d15cab",
+          "bytes": 2456604,
+          "fitxer": "dades/originals/pressupost-despeses/b193136651b0_2020_base-de-dades-despeses-pressupost.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2021-06-17T09:49:44.374655"
+        }
+      ],
+      "nom": "2020_base-de-dades-despeses-pressupost.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/0c0aa898-977f-4136-9b5c-26bf26e66fb4/download/2020_base-de-dades-despeses-pressupost.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2021-06-17T09:49:44.374655",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/ac08e04a-d1f8-4ff2-bf60-8ea9de93152e": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "ac08e04a-d1f8-4ff2-bf60-8ea9de93152e",
+      "any": 2019,
+      "versions": [
+        {
+          "sha256": "40792c98c19752abda44f1dcdb5dbc41107b62299f6e7244135cc7576f227e61",
+          "bytes": 2161974,
+          "fitxer": "dades/originals/pressupost-despeses/40792c98c197_2019_base_de_dades_despeses_pressupost.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2021-06-17T12:33:15.078704"
+        }
+      ],
+      "nom": "2019_base_de_dades_despeses_pressupost.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/ac08e04a-d1f8-4ff2-bf60-8ea9de93152e/download/2019_base_de_dades_despeses_pressupost.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2021-06-17T12:33:15.078704",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/9d0b3184-3584-46c8-8b6b-214aaa4cd389": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "9d0b3184-3584-46c8-8b6b-214aaa4cd389",
+      "any": 2018,
+      "versions": [
+        {
+          "sha256": "d14f3b2a1b1155b0979e081e6beda341dca9fb219a0d6c143c56ee591384ea29",
+          "bytes": 2591267,
+          "fitxer": "dades/originals/pressupost-despeses/d14f3b2a1b11_2018_base-de-dades-despeses_pressupost.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2026-05-27T17:41:09.608990"
+        }
+      ],
+      "nom": "2018_Base de dades Despeses_Pressupost.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/9d0b3184-3584-46c8-8b6b-214aaa4cd389/download/2018_base-de-dades-despeses_pressupost.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2026-05-27T17:41:09.608990",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/03fc6bf6-70f5-45ab-9af7-a0558eeefaa0": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "03fc6bf6-70f5-45ab-9af7-a0558eeefaa0",
+      "any": 2017,
+      "versions": [
+        {
+          "sha256": "95c6ce4c96580aedb1540f1262f9e9a119de12e3c5e4a7785795bb8ad3fc55a4",
+          "bytes": 2662904,
+          "fitxer": "dades/originals/pressupost-despeses/95c6ce4c9658_2017_base-de-dades-despeses_pressupost.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2018-03-09T09:48:07.742685"
+        }
+      ],
+      "nom": "2017_Base de dades despeses_pressupost.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/03fc6bf6-70f5-45ab-9af7-a0558eeefaa0/download/2017_base-de-dades-despeses_pressupost.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2018-03-09T09:48:07.742685",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "pressupost-despeses/64407996-9ee7-4447-a1a2-ce48fb34fa22": {
+      "dataset": "pressupost-despeses",
+      "recurs_id": "64407996-9ee7-4447-a1a2-ce48fb34fa22",
+      "any": 2016,
+      "versions": [
+        {
+          "sha256": "a0e33c0de4c41af3d225d03bd03a6bddae09196687a8e9dd4f547d3b6fe79ff2",
+          "bytes": 2917116,
+          "fitxer": "dades/originals/pressupost-despeses/a0e33c0de4c4_2016_despeses.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2026-05-27T17:52:30.297323"
+        }
+      ],
+      "nom": "2016_Base de dades Despeses-Pressupost.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/bc2c4827-3e71-4492-b248-82234ee03b84/resource/64407996-9ee7-4447-a1a2-ce48fb34fa22/download/2016_despeses.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pressupost-despeses",
+      "modificat_origen": "2026-05-27T17:52:30.297323",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    },
+    "evolucio-despeses-per-capitols/7a2ee766-b89b-4a5c-83e2-892448d977f5": {
+      "dataset": "evolucio-despeses-per-capitols",
+      "recurs_id": "7a2ee766-b89b-4a5c-83e2-892448d977f5",
+      "any": null,
+      "versions": [
+        {
+          "sha256": "c373654aaa2c19b512cae60e46e8935c8b87c0743f0bbc57da9235f4d26550be",
+          "bytes": 15246,
+          "fitxer": "dades/originals/evolucio-despeses-per-capitols/c373654aaa2c_2025_od04_evolucio-despeses-per-capitols.csv",
+          "baixat": "2026-12-14T08:04:20+00:00",
+          "modificat_origen": "2026-06-08T08:57:18.739670"
+        }
+      ],
+      "nom": "OD04_despeses_per_capitols.csv",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/3e6172d3-64e6-4105-9681-be16df831fc6/resource/7a2ee766-b89b-4a5c-83e2-892448d977f5/download/2025_od04_evolucio-despeses-per-capitols.csv",
+      "pagina": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/evolucio-despeses-per-capitols",
+      "modificat_origen": "2026-06-08T08:57:18.739670",
+      "comprovat": "2026-12-14T08:04:20+00:00"
+    }
+  },
+  "actualitzat": "2026-12-14T08:04:20+00:00"
+}
