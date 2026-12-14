@@ -1,0 +1,74 @@
+{
+  "nom": "Llengua catalana",
+  "descripcio": "Subvencions i transferències de l'Ajuntament per aprendre, fer servir i difondre el català.",
+  "_com_funciona": "Cada ajut es compara amb l'objecte declarat (el text 'Objecte'), en minúscules i sense accents. Entra al tema si encaixa amb alguna categoria i amb cap 'excloure'. Va a la primera categoria que encaixa. 'excloure_codis' treu ajuts concrets pel codi de subvenció; 'categoria_codis' n'obliga la categoria.",
+  "categories": [
+    {
+      "id": "llibre",
+      "nom": "Llibre, literatura i traducció",
+      "patrons": [
+        "pen catala",
+        "llibre en catala",
+        "traduccio.*\\b(al|en) catala",
+        "premi.*llengua catalana",
+        "edici\\w* en catala",
+        "revistes en catala",
+        "lectore?s en catala",
+        "series en catala",
+        "en catala.*traduccio"
+      ]
+    },
+    {
+      "id": "aprenentatge",
+      "nom": "Aprenentatge i acollida",
+      "patrons": [
+        "normalitzacio linguistica",
+        "formacio (en llengua catalana|linguistica)",
+        "voluntariat (per la llengua|sociolinguistic)",
+        "practica linguistica",
+        "biblioteques.*llengua catalana",
+        "catala per\\b",
+        "(acollida|acollim|arrelats|connectem|coneix el barri|benvinguts|juguem i parlem|parlem)\\b.*\\bcatala",
+        "catala per a (tothom|immigrants|inmigrants)",
+        "us oral del catala",
+        "promocio del catala",
+        "competencies linguistica",
+        "\\baprenem\\b.*catala",
+        "alfabetitzacio linguistica",
+        "llengu\\w*\\b.*alfabetitzacio",
+        "alfabetitzacio\\b.*llengu"
+      ]
+    },
+    {
+      "id": "diversitat",
+      "nom": "Diversitat lingüística",
+      "patrons": [
+        "diversitat linguistica"
+      ]
+    },
+    {
+      "id": "us",
+      "nom": "Ús social i promoció",
+      "patrons": [
+        "correllengua",
+        "\\ben catala\\b",
+        "llengua catalana",
+        "\\bcatala per\\b",
+        "\\bel catala\\b",
+        "plataforma per la llengua",
+        "catala.*cohesio"
+      ]
+    }
+  ],
+  "excloure": [
+    "cultura (popular|tradicional).*catalana",
+    "nacional catalana",
+    "patrimoni musical catala",
+    "tradicio cultural catalana",
+    "orfeo catala",
+    "xarxa digital catalana",
+    "recerca en educacio linguistica"
+  ],
+  "excloure_codis": [],
+  "categoria_codis": {}
+}

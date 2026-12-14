@@ -31,6 +31,7 @@ function pagina(titol, sub, v) {
   const imatges = {
     general: pagina("Quant gasta l'Ajuntament de Barcelona", `${euros(R.total.exe[ie])} executats el ${R.anys[ie]}. Cada xifra, amb la seva font.`, R.total.exe),
     comparar: pagina('Compara qualsevol partida del pressupost', 'Any per any, pressupostat i executat, amb la font de cada xifra.', null),
+    ajuts: pagina('Ajuts, un per un', "Cada subvenció de l'Ajuntament, per temes que es poden comparar.", null),
   };
   for (const c of R.cistelles) {
     const i = c.exe.findLastIndex(v => v != null);

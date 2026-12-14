@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0)
 const nf = (v, d = 0) => v.toLocaleString('ca-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /* ---------- capçalera i peu ---------- */
-const PAGINES = [['', 'Inici'], ['explorar/', 'Explorar'], ['comparar/', 'Comparar'], ['cistelles/', 'Cistelles'], ['fonts/', 'Fonts'], ['metodologia/', 'Metodologia']];
+const PAGINES = [['', 'Inici'], ['explorar/', 'Explorar'], ['comparar/', 'Comparar'], ['cistelles/', 'Cistelles'], ['ajuts/', 'Ajuts'], ['fonts/', 'Fonts'], ['metodologia/', 'Metodologia']];
 function marc() {
   const actual = document.body.dataset.pagina || '';
   document.body.insertAdjacentHTML('afterbegin',
