@@ -4,34 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pressupostos de Barcelona · en construcció</title>
+<title>Pressupostos de Barcelona</title>
+<meta name="description" content="Quant pressuposta i quant gasta l'Ajuntament de Barcelona en cada cosa, any per any, amb la font de cada xifra.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Pressupostos de Barcelona">
+<meta property="og:description" content="Quant pressuposta i quant gasta l'Ajuntament de Barcelona en cada cosa, any per any, amb la font de cada xifra.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/general.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: light dark;
-    --page: light-dark(#ecebe8, #0d1210);
-    --sheet: light-dark(#ffffff, #161b19);
-    --ink: light-dark(#12201a, #e9efec);
-    --mute: light-dark(#5d6460, #a2aba6);
-    --green: light-dark(#00807d, #45ddd3);
-    --line: light-dark(#e2e5e0, #2a322e);
-  }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         background: var(--page); color: var(--ink);
-         font-family: "Instrument Sans", system-ui, sans-serif; }
-  main { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px;
-         padding: 2.5rem 2rem; max-width: 34rem; margin: 1rem; }
-  h1 { margin: 0 0 .5rem; font-weight: 700; font-size: 1.8rem; }
-  p { margin: 0; color: var(--mute); line-height: 1.5; }
-  span { color: var(--green); font-weight: 600; }
-</style>
+<link rel="stylesheet" href="assets/estil.css">
 </head>
-<body>
-<main>
-  <h1>Pressupostos de Barcelona</h1>
-  <p><span>En construcció.</span> Quant pressuposta i quant gasta l'Ajuntament de Barcelona en cada cosa, amb la font de cada xifra.</p>
+<body data-pagina="">
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1 id="titol">Quant gasta l'Ajuntament de Barcelona</h1>
+      <p class="mute">Quant pressuposta i quant gasta l'Ajuntament de Barcelona en cada cosa, any per any, amb la font de cada xifra. Pressupostat i executat sempre per separat.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="ctl"><a class="btn pri" href="comparar/">Comparar partides</a><a class="btn" href="explorar/">Explorar el pressupost</a></div>
+    </div>
+    <div class="full">
+      <h3>Despesa total per any</h3>
+      <p class="faint">Euros corrents. Clica una xifra per veure'n la font.</p>
+      <div class="bars" id="totals"><p class="carrega">Carregant…</p></div>
+      <div class="llegenda"><span><i style="background:var(--line)"></i>Pressupostat (crèdit inicial)</span><span><i style="background:var(--green)"></i>Executat (obligacions reconegudes)</span><span><i style="border:1px dashed var(--faint)"></i>Sense dada oficial publicable</span></div>
+      <p class="faint" id="motius" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <h2>Cistelles temàtiques</h2>
+  <p class="mute">Grups de partides definits per codis en fitxers públics. Cada cistella diu què inclou i què no.</p>
+  <div class="grid g3" id="cistelles" style="margin-top:14px"></div>
+
+  <h2>On va cada euro</h2>
+  <p class="mute" id="pols-t">Polítiques de despesa.</p>
+  <div class="full" style="margin-top:12px"><div class="bars" id="pols"></div></div>
 </main>
+<script src="assets/comu.js"></script>
+<script>
+{
+const { $, esc, nf, euros, base, barresAnys, sparkline, darrerAny, ARREL } = PB;
+base().then(({ R, E }) => {
+  const ie = darrerAny('exe'), ii = darrerAny('ini'), any = i => R.anys[i];
+  const pr = R.total.exe.findIndex(v => v != null);
+  const creix = (R.total.exe[ie] / R.total.exe[pr] - 1) * 100;
+  $('titol').textContent = `L'Ajuntament va gastar ${euros(R.total.exe[ie])} el ${any(ie)}, un ${nf(creix, 0)}% ${creix >= 0 ? 'més' : 'menys'} que el ${any(pr)}`;
+  const k = [[`Pressupostat ${any(ii)}`, euros(R.total.ini[ii])], [`Executat ${any(ie)}`, euros(R.total.exe[ie])]];
+  if (R.poblacio[ie]) k.push([`Per habitant ${any(ie)}`, nf(R.total.exe[ie] / 100 / R.poblacio[ie], 0) + ' €']);
+  $('kpis').innerHTML = k.map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+  barresAnys($('totals'), 'total', R.total.ini, R.total.exe);
+  $('motius').textContent = Object.keys(R.motius.exe).length ? `Executat pendent: ${Object.keys(R.motius.exe).join(' i ')}, perquè les dades obertes no quadren amb la liquidació oficial. Clica-hi per veure el motiu.` : '';
+  $('cistelles').innerHTML = R.cistelles.map(c => {
+    const i = c.exe.findLastIndex(v => v != null);
+    return `<a class="targeta" href="${ARREL}cistelles/${esc(c.id)}/"><h3>${esc(c.nom)}</h3><span class="faint">${esc(c.descripcio)}</span>${sparkline(c.exe)}<b>${euros(c.exe[i])}</b> <span class="mute">executat ${R.anys[i]}</span></a>`;
+  }).join('') + `<a class="targeta" href="${ARREL}comparar/"><h3>Fes la teva</h3><span class="faint">Ajunta partides al comparador i comparteix l'enllaç. No cal editar cap fitxer.</span><p style="margin-top:20px"><span class="btn">Obrir el comparador</span></p></a>`;
+  const pols = Object.entries(E).filter(([c, e]) => e.nv === 2 && e.exe[ie] > 0).sort((a, b) => b[1].exe[ie] - a[1].exe[ie]);
+  const mx = pols[0][1].exe[ie];
+  $('pols-t').textContent = `Polítiques de despesa, executat ${any(ie)}. Clica una xifra per veure'n la font.`;
+  $('pols').innerHTML = pols.map(([c, e]) => `<div class="fila" style="grid-template-columns:minmax(0,15em) minmax(0,1fr) 90px"><a href="${ARREL}explorar/?codi=${c}">${esc(e.n)}</a><div class="b" style="width:${e.exe[ie] / mx * 100}%"></div><button class="font v" data-font="${c}|${any(ie)}|exe">${euros(e.exe[ie])}</button></div>`).join('');
+}).catch(e => { $('totals').textContent = e.message; });
+}
+</script>
 </body>
 </html>

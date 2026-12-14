@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Explorar · Pressupostos de Barcelona</title>
+<meta name="description" content="Tot el pressupost de l'Ajuntament de Barcelona per programes, amb els codis oficials i la font de cada xifra.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Explorar · Pressupostos de Barcelona">
+<meta property="og:description" content="Tot el pressupost de l'Ajuntament de Barcelona per programes, amb els codis oficials i la font de cada xifra.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/explorar/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/general.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="explorar">
+<main class="wrap">
+  <h1>Explorar el pressupost</h1>
+  <p class="mute">Àrea, política, grup de programes, programa i subprograma, amb els codis oficials. Busca per nom o per codi, també partides concretes.</p>
+  <div class="cerca" style="margin:16px 0;max-width:620px"><input id="q" type="search" placeholder="Busca: bicing, 33414, neteja…" autocomplete="off" aria-label="Busca al pressupost"><div class="res" id="r"></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+    <div class="full"><ul class="arbre" id="arbre"><li class="carrega">Carregant…</li></ul></div>
+    <div class="full" id="fitxa"></div>
+  </div>
+</main>
+<script src="../assets/comu.js"></script>
+<script>
+{
+const { $, esc, euros, nf, base, partides, serie, barresAnys, darrerAny, NIVELL, ARREL } = PB;
+let fills = {};
+const node = c => `<li class="tanca" data-c="${c}"><button data-c="${c}"><span>${esc(PB.E[c].n)}</span><code>${c}</code></button>${fills[c] ? '<ul></ul>' : ''}</li>`;
+function obre(c) {
+  const li = document.querySelector(`li[data-c="${c}"]`); if (!li) return;
+  const ul = li.querySelector(':scope>ul');
+  if (ul && !ul.children.length) ul.innerHTML = fills[c].map(node).join('');
+  li.classList.remove('tanca');
+}
+async function fitxa(id) {
+  const s = await serie(id); if (!s) { $('fitxa').innerHTML = '<p class="mute">No s\'ha trobat aquest codi.</p>'; return; }
+  history.replaceState(null, '', `?codi=${encodeURIComponent(id)}`);
+  if (s.e) { let c = ''; for (const ch of id.slice(0, -1)) { c += ch; if (PB.E[c]) obre(c); } }
+  document.querySelectorAll('#arbre button').forEach(b => b.classList.toggle('on', b.dataset.c === id));
+  const ie = darrerAny('exe'), ii = darrerAny('ini');
+  $('fitxa').innerHTML = `<p class="faint" style="margin:0">${esc(s.tipus)} ${esc(s.codi)}</p><h2 style="margin-top:0">${esc(s.n)}</h2>
+    <div class="kpis"><div class="kpi"><span>Pressupostat ${PB.R.anys[ii]}</span><b>${euros(s.ini[ii])}</b></div><div class="kpi"><span>Executat ${PB.R.anys[ie]}</span><b>${euros(s.exe[ie])}</b></div></div>
+    <div class="bars" id="fb"></div>
+    <div class="llegenda"><span><i style="background:var(--line)"></i>Pressupostat</span><span><i style="background:var(--green)"></i>Executat</span></div>
+    <div class="ctl"><a class="btn pri" href="${ARREL}comparar/?a=${encodeURIComponent(id)}">Comparar</a></div>
+    <div id="det"></div>`;
+  barresAnys($('fb'), id, s.ini, s.exe);
+  const llista = (t, rows) => rows.length ? `<h3 style="margin-top:20px">${t}</h3><div class="scroll"><table><tr><th>Nom</th><th class="n">Executat ${PB.R.anys[ie]}</th></tr>${rows.map(r => `<tr><td><button class="font" style="text-align:left;color:var(--ink);text-decoration:none" data-obre="${esc(r.id)}">${esc(r.n)}</button> <span class="faint">${esc(r.c)}</span></td><td class="n">${r.v == null ? '—' : `<button class="font" data-font="${esc(r.id)}|${PB.R.anys[ie]}|exe">${euros(r.v)}</button>`}</td></tr>`).join('')}</table></div>` : '';
+  if (s.e && s.e.nv < 5) $('det').innerHTML = llista('Conté', (fills[id] || []).map(c => ({ id: c, n: PB.E[c].n, c, v: PB.E[c].exe[ie] })));
+  if (s.e && s.e.nv === 5) {
+    const P = await partides();
+    const rows = P.k.map((k, i) => k.startsWith(id + '.') ? { id: k, n: P.n[i], c: k.split('.').slice(1).join(' · '), v: P.exe[i][ie], a: P.exe[i].some(v => v != null) || P.ini[i].some(v => v != null) } : null).filter(Boolean);
+    rows.sort((a, b) => (b.v || 0) - (a.v || 0));
+    $('det').innerHTML = llista('Partides (subconcepte · orgànic)', rows);
+  }
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-obre]'); if (o) { fitxa(o.dataset.obre); return; }
+  const b = e.target.closest('#arbre button'); if (!b) return;
+  const li = b.parentElement;
+  if (li.querySelector(':scope>ul')) { if (li.classList.contains('tanca')) obre(b.dataset.c); else li.classList.add('tanca'); }
+  fitxa(b.dataset.c);
+});
+base().then(({ E }) => {
+  for (const [c, e] of Object.entries(E)) if (e.p) (fills[e.p] ||= []).push(c);
+  for (const k in fills) fills[k].sort();
+  $('arbre').innerHTML = Object.keys(E).filter(c => !E[c].p).sort().map(node).join('');
+  PB.cercador($('q'), $('r'), fitxa);
+  fitxa(new URLSearchParams(location.search).get('codi') || '44121');
+});
+}
+</script>
+</body>
+</html>

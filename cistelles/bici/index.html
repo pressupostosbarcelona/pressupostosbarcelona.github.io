@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bicicleta · Pressupostos de Barcelona</title>
+<meta name="description" content="Quant destina l'Ajuntament de Barcelona a la bicicleta, any per any: Bicing i partides de bici, pressupostat i executat.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Bicicleta · Pressupostos de Barcelona">
+<meta property="og:description" content="Quant destina l'Ajuntament de Barcelona a la bicicleta, any per any: Bicing i partides de bici, pressupostat i executat.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/cistelles/bici/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/bici.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body data-pagina="cistelles" data-cistella="bici">
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="faint" style="margin:0 0 6px">Cistella · <span id="fitxer"></span></p>
+      <h1 id="t">Bicicleta</h1>
+      <p class="mute" id="d"></p>
+      <div class="kpis" id="k"></div>
+      <div class="ctl"><a class="btn pri" id="cmp" href="../../comparar/">Comparar amb una altra cosa</a></div>
+    </div>
+    <div class="full"><h3>Evolució</h3><p class="faint">Euros corrents. Clica una xifra per veure'n la font.</p><div class="bars" id="barres"><p class="carrega">Carregant…</p></div>
+      <div class="llegenda"><span><i style="background:var(--line)"></i>Pressupostat</span><span><i style="background:var(--green)"></i>Executat</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="full"><h3>Què inclou</h3><p class="faint">Una partida entra a la cistella si compleix alguna d'aquestes regles.</p><div class="scroll"><table id="regles"></table></div></div>
+    <div class="full"><h3>Què no inclou</h3><p id="no"></p><h3 style="margin-top:16px">Canvis de codi</h3><p id="eq" class="mute"></p></div>
+  </div>
+  <div class="full" style="margin-top:16px"><h3>Partides, línia a línia</h3><p class="faint">Executat de cada partida que entra a la cistella, en els anys amb executat publicable.</p><div class="scroll"><table id="linies"></table></div></div>
+</main>
+<script src="../../assets/comu.js"></script>
+<script src="../../assets/cistella.js"></script>
+</body>
+</html>

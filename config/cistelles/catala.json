@@ -1,0 +1,10 @@
+{
+  "id": "catala",
+  "nom": "Català",
+  "descripcio": "Despesa municipal identificable com a promoció del català: el subprograma de normalització lingüística i les transferències al Consorci per a la Normalització Lingüística.",
+  "inclou": [
+    {"subprograma": "33414", "nota": "Normalització lingüística, tot el subprograma"},
+    {"subconcepte": "46747", "nota": "Consorci per a la Normalització Lingüística, a qualsevol programa (abans del 2018 era al 33411)"}
+  ],
+  "no_inclou": "Biblioteques, subvencions a entitats i la despesa pròpia de l'ICUB, que no es poden separar per llengua."
+}
