@@ -1,0 +1,13 @@
+{
+  "conjunt": "subvencions-atorgades-ajuntament-i-instituts",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/subvencions-atorgades-ajuntament-i-instituts",
+  "recurs": "05410c26-70d7-49a0-b2d1-a6e36289cd3c",
+  "recurs_nom": "Subvencions_atorgades_AjuntBCN_i_Instituts.csv",
+  "recurs_modificat": "2021-06-05T20:03:41",
+  "metode": "API datastore_search, tots els registres ordenats per _id",
+  "registres": 51514,
+  "baixat": "2026-12-14T17:22:20Z",
+  "fitxer": "dades/ajuts/subvencions.csv",
+  "sha256": "eedab105e5347f798092ab7a8ef5ee7eedfcce707c52b44fff35d596a83c7d81",
+  "privacitat": "Sense NIF. Les persones físiques surten com a 'Persona física'."
+}
