@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fonts i dades · Pressupostos de Barcelona</title>
+<meta name="description" content="Fitxers originals, empremtes digitals i quadratura amb el total oficial.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Fonts i dades · Pressupostos de Barcelona">
+<meta property="og:description" content="Fitxers originals, empremtes digitals i quadratura amb el total oficial.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/fonts/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/general.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="fonts">
+<main class="wrap">
+  <h1>Fonts i dades</h1>
+  <p class="mute text">Cada fitxer original es desa tal com es baixa, amb la seva empremta digital (SHA-256). Si l'Ajuntament el canvia, es desa la nova versió al costat de l'antiga i queda registrat.</p>
+  <div class="full" style="margin-top:16px"><div class="scroll"><table id="fitxers"><tr><td class="carrega">Carregant…</td></tr></table></div>
+    <div class="ctl"><a class="btn pri" href="../dades/net/despeses.csv">Descarregar la taula neta (CSV)</a><a class="btn" href="https://github.com/pressupostosbarcelona/pressupostosbarcelona.github.io/blob/main/config/equivalencies.csv">Taula d'equivalències</a><a class="btn" href="https://github.com/pressupostosbarcelona/pressupostosbarcelona.github.io">Codi i dades a GitHub</a></div>
+    <p class="faint" id="gen"></p></div>
+
+  <h2>Quadratura amb el total oficial</h2>
+  <p class="mute text">L'executat de cada any se suma i es compara, capítol per capítol, amb la liquidació oficial (dataset OD04 d'Open Data BCN). Si un any no quadra, el seu executat no es publica.</p>
+  <div class="full" style="margin-top:12px"><div class="scroll"><table id="quadra"></table></div></div>
+
+  <h2>Taula d'equivalències</h2>
+  <p class="mute text">Canvis de codi o de nom entre anys que afecten les cistelles.</p>
+  <div class="full" style="margin-top:12px"><div class="scroll"><table id="equiv"></table></div></div>
+
+  <h2>Població i IPC</h2>
+  <p class="mute text" id="ine"></p>
+  <p class="faint" id="sense"></p>
+</main>
+<script src="../assets/comu.js"></script>
+<script>
+{
+const { $, esc, nf, base, REPO } = PB;
+const mida = b => b == null ? '—' : b > 1e6 ? nf(b / 1e6, 1) + ' MB' : nf(b / 1e3, 0) + ' kB';
+base().then(({ R }) => {
+  $('fitxers').innerHTML = '<tr><th>Fitxer</th><th>Any</th><th class="n">Mida</th><th>SHA-256</th><th>Baixat</th></tr>' + R.fitxers.map(f =>
+    `<tr><td><a href="${esc(f.url)}">${esc(f.nom)}</a><br><a class="faint" href="${REPO}/blob/main/${esc(f.ruta)}">còpia desada</a></td><td>${f.any ?? 'tots'}</td><td class="n">${mida(f.bytes)}</td><td><code title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</code></td><td>${f.baixat ? new Date(f.baixat).toLocaleDateString('ca-ES') : '—'}</td></tr>`).join('');
+  $('gen').textContent = `Dades de la web generades el ${new Date(R.generat).toLocaleString('ca-ES')}.`;
+  $('quadra').innerHTML = '<tr><th>Any</th><th class="n">Suma de les dades</th><th class="n">Liquidat oficial</th><th>Estat</th></tr>' + R.quadratura.map(q =>
+    `<tr><td>${q.any}</td><td class="n">${q.dades ? nf(+q.dades, 1) + ' M€' : '—'}</td><td class="n">${q.oficial ? nf(+q.oficial, 1) + ' M€' : '—'}</td><td>${q.publicable ? 'Quadra' : `<span style="color:var(--warn)">No es publica.</span> ${esc(q.motiu || '')}`}</td></tr>`).join('');
+  $('equiv').innerHTML = '<tr><th>Nivell</th><th>Abans</th><th>Després</th><th>Des de</th><th>Motiu</th></tr>' + R.equivalencies.map(e =>
+    `<tr><td>${esc(e.nivell)}</td><td><code>${esc(e.codi_antic)}</code></td><td><code>${esc(e.codi_nou)}</code></td><td>${esc(e.des_de)}</td><td>${esc(e.motiu)}<br><span class="faint">${esc(e.evidencia)}</span></td></tr>`).join('');
+  const p = R.poblacio_fonts.length, i = R.ipc_fonts.length;
+  $('ine').textContent = (p ? `Població: ${p} anys del padró municipal (INE). ` : 'Encara no hi ha les xifres oficials de població: la mesura € per habitant no està disponible. ')
+    + (i ? `IPC de Catalunya: ${i} anys (INE).` : 'Encara no hi ha l\'IPC de Catalunya: la mesura € constants no està disponible.');
+  $('sense').textContent = R.sense_classificar.length ? `${R.sense_classificar.length} línies del fitxer del ${[...new Set(R.sense_classificar.map(s => s.any))].join(', ')} tenen els codis mal llegits: compten al total però no es poden assignar a cap programa. S'està revisant.` : '';
+});
+}
+</script>
+</body>
+</html>

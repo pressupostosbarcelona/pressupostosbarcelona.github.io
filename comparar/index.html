@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparar · Pressupostos de Barcelona</title>
+<meta name="description" content="Compara qualsevol partida del pressupost de l'Ajuntament de Barcelona amb qualsevol altra, any per any.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Comparar · Pressupostos de Barcelona">
+<meta property="og:description" content="Compara qualsevol partida del pressupost de l'Ajuntament de Barcelona amb qualsevol altra, any per any.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/comparar/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/comparar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="comparar">
+<main class="wrap">
+  <h1 id="titol">Comparar</h1>
+  <p class="mute">Tria fins a quatre cistelles, programes o partides de qualsevol any. Tot queda guardat a l'enllaç.</p>
+  <div class="full" style="margin-top:16px">
+    <div class="chips" id="chips"></div>
+    <div class="cerca" style="margin-top:12px;max-width:620px"><input id="q" type="search" placeholder="Afegeix una partida, programa o cistella: nom o codi" autocomplete="off" aria-label="Afegeix a la comparació"><div class="res" id="r"></div></div>
+    <div class="ctl">
+      <div><label>Mesura</label><div class="seg" id="m"></div></div>
+      <div><label>Què es compara</label><div class="seg" id="t"></div></div>
+      <div><label>Vista</label><div class="seg" id="v"></div></div>
+      <div id="anybox" hidden><label for="any">Any</label><select id="any" class="btn"></select></div>
+    </div>
+    <svg class="grafic" id="grafic" role="img" aria-label="Gràfic de la comparació"></svg>
+    <div class="bars" id="barres" hidden></div>
+    <p class="faint" id="nota"></p>
+    <div class="ctl">
+      <button class="btn pri" id="copia">Copiar l'enllaç</button>
+      <button class="btn" id="ajunta">Ajuntar en una cistella</button>
+      <button class="btn" id="png">Descarregar imatge</button>
+      <span class="faint" id="msg" role="status"></span>
+    </div>
+  </div>
+  <div class="full" style="margin-top:16px"><h3>Les xifres</h3><p class="faint">Clica una xifra per veure'n la font.</p><div class="scroll"><table id="taula"></table></div></div>
+</main>
+<script src="../assets/comu.js"></script>
+<script>
+{
+const { $, esc, nf, base, serie, MESURES, mesuraDisponible, aplica, format, COLORS, linies } = PB;
+const q = new URLSearchParams(location.search);
+const st = {
+  sel: ['a', 'b', 'c', 'd'].map(k => q.get(k)?.trim().replaceAll(' ', '+')).filter(Boolean).slice(0, 4),
+  m: q.get('m') || 'eur', t: q.get('t') === 'pressupostat' ? 'ini' : 'exe',
+  v: q.get('v') === 'any' ? 'any' : 'evolucio', any: +q.get('any') || null
+};
+if (!q.toString()) st.sel = ['bici', 'catala'];
+window.PB_TIPUS = () => st.t;
+let S = [];
+const say = t => { $('msg').textContent = t; setTimeout(() => $('msg').textContent = '', 4000); };
+function enllac() {
+  const p = new URLSearchParams();
+  st.sel.forEach((id, j) => p.set('abcd'[j], id));
+  p.set('m', st.m); p.set('t', st.t === 'ini' ? 'pressupostat' : 'executat');
+  if (st.v === 'any') { p.set('v', 'any'); p.set('any', st.any); }
+  return '?' + p.toString().replaceAll('%2B', '+');
+}
+function seg(el, opts, key, dis = () => false) {
+  el.innerHTML = opts.map(([k, n]) => `<button data-k="${k}" class="${st[key] === k ? 'on' : ''}" ${dis(k) ? 'disabled title="Falten les dades oficials de l\'INE"' : ''}>${n}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { st[key] = b.dataset.k; pinta(); } };
+}
+async function pinta() {
+  const R = PB.R;
+  if (!mesuraDisponible(st.m)) st.m = 'eur';
+  if (!st.any) st.any = R.anys[PB.darrerAny(st.t)];
+  seg($('m'), MESURES, 'm', k => !mesuraDisponible(k));
+  seg($('t'), [['ini', 'Pressupostat'], ['exe', 'Executat']], 't');
+  seg($('v'), [['evolucio', 'Evolució'], ['any', 'Un sol any']], 'v');
+  S = (await Promise.all(st.sel.map(serie))).filter(Boolean);
+  st.sel = S.map(s => s.id);
+  $('chips').innerHTML = S.map((s, j) => `<span class="chip"><s style="background:${COLORS[j]}"></s>${esc(s.n)} <span class="faint">${esc(s.codi)}</span><button data-treu="${esc(s.id)}" aria-label="Treure ${esc(s.n)}">✕</button></span>`).join('') + (S.length ? '' : '<span class="faint">Afegeix alguna cosa per començar.</span>');
+  $('q').disabled = S.length >= 4; $('q').placeholder = S.length >= 4 ? 'Màxim quatre. Treu-ne una per afegir-ne una altra.' : 'Afegeix una partida, programa o cistella: nom o codi';
+  const titol = S.length ? S.map(s => s.n).join(' i ') : 'Comparar';
+  $('titol').textContent = titol; document.title = `${titol} · Pressupostos de Barcelona`;
+  const dades = S.map(s => ({ id: s.id, n: s.n, v: aplica(s[st.t], st.m, st.t) }));
+  const evol = st.v === 'evolucio';
+  $('grafic').hidden = !evol; $('barres').hidden = evol; $('anybox').hidden = evol;
+  if (evol) linies($('grafic'), dades, st.m, R.anys);
+  else {
+    const i = R.anys.indexOf(+st.any), mx = Math.max(0, ...dades.map(d => d.v[i]).filter(v => v != null));
+    $('barres').innerHTML = dades.map((d, j) => `<div class="fila" style="grid-template-columns:minmax(0,14em) minmax(0,1fr) 110px"><span>${esc(d.n)}</span>${d.v[i] == null ? `<span class="faint">Sense dada el ${st.any}</span>` : `<div class="b" style="width:${mx ? Math.max(0, d.v[i]) / mx * 100 : 0}%;background:${COLORS[j]}"></div>`}<button class="font v" data-font="${esc(d.id)}|${st.any}|${st.t}">${format(d.v[i], st.m)}</button></div>`).join('');
+  }
+  const notes = [];
+  if (st.m === 'pct') notes.push(`Percentatge sobre el total ${st.t === 'ini' ? 'pressupostat' : 'executat'} de l'Ajuntament el mateix any.`);
+  if (st.m === 'idx') notes.push('Primer any amb dada = 100.');
+  if (st.m === 'hab') notes.push('Població oficial del padró a 1 de gener (INE).');
+  if (st.m === 'con') notes.push("Euros constants del darrer any amb IPC de Catalunya (INE).");
+  const mot = Object.keys(R.motius[st.t]); if (mot.length) notes.push(`${st.t === 'exe' ? 'Executat' : 'Pressupostat'} sense dada publicable: ${mot.join(', ')}.`);
+  notes.push('Els buits són anys sense dada: no s\'estima res.');
+  $('nota').textContent = notes.join(' ');
+  $('taula').innerHTML = `<tr><th>Any</th>${dades.map((d, j) => `<th class="n" style="color:${COLORS[j]}">${esc(d.n)}</th>`).join('')}</tr>` +
+    R.anys.map((a, i) => `<tr><td>${a}</td>${dades.map(d => `<td class="n">${d.v[i] == null ? '—' : `<button class="font" data-font="${esc(d.id)}|${a}|${st.t}">${format(d.v[i], st.m)}</button>`}</td>`).join('')}</tr>`).join('');
+  history.replaceState(null, '', enllac());
+}
+$('chips').onclick = e => { const b = e.target.closest('[data-treu]'); if (b) { st.sel = st.sel.filter(x => x !== b.dataset.treu); pinta(); } };
+$('any').onchange = e => { st.any = +e.target.value; pinta(); };
+$('copia').onclick = async () => { try { await navigator.clipboard.writeText(location.href); say('Enllaç copiat'); } catch { say('Copia l\'adreça de la barra del navegador'); } };
+$('ajunta').onclick = () => {
+  if (st.sel.length < 2) { say('Tria almenys dues coses per ajuntar-les'); return; }
+  st.sel = [st.sel.flatMap(s => s.split('+')).filter((x, i, a) => a.indexOf(x) === i).join('+')]; pinta(); say('Cistella creada. L\'enllaç la conserva.');
+};
+$('png').onclick = () => {
+  const src = st.v === 'evolucio' ? $('grafic') : null;
+  if (!src) { say('La imatge es pot baixar a la vista d\'evolució'); return; }
+  const prova = document.createElement('i'); document.body.append(prova);
+  const color = v => { prova.style.color = `var(${v})`; return getComputedStyle(prova).color; };
+  const svg = src.outerHTML.replace(/var\((--[a-z]+)\)/g, (_, v) => color(v));
+  const fons = color('--sheet'), tinta = color('--ink'), mute = color('--mute'); prova.remove();
+  const W = 1200, H = 630, img = new Image();
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    c.fillStyle = fons; c.fillRect(0, 0, W, H);
+    c.fillStyle = tinta; c.font = '700 40px "Instrument Sans", sans-serif'; c.fillText($('titol').textContent.slice(0, 60), 48, 76);
+    c.fillStyle = mute; c.font = '24px "Instrument Sans", sans-serif';
+    c.fillText(`${st.t === 'ini' ? 'Pressupostat' : 'Executat'} · ${MESURES.find(m => m[0] === st.m)[1]} · pressupostosbarcelona.github.io`, 48, 116);
+    c.drawImage(img, 32, 150, W - 64, H - 190);
+    const a = document.createElement('a'); a.download = 'comparacio-pressupost-bcn.png'; a.href = cv.toDataURL('image/png'); a.click();
+  };
+  const w = src.clientWidth, h = src.clientHeight;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replaceAll('<text ', `<text fill="${mute}" `).replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="font:13px sans-serif"`));
+};
+base().then(({ R }) => {
+  $('any').innerHTML = R.anys.map(a => `<option>${a}</option>`).join('');
+  PB.cercador($('q'), $('r'), id => { if (!st.sel.includes(id) && st.sel.length < 4) st.sel.push(id); pinta(); });
+  pinta().then(() => { $('any').value = st.any; });
+  const ro = new ResizeObserver(() => { if (st.v === 'evolucio' && S.length) linies($('grafic'), S.map(s => ({ id: s.id, n: s.n, v: aplica(s[st.t], st.m, st.t) })), st.m, R.anys); });
+  ro.observe($('grafic'));
+}).catch(e => { $('nota').textContent = e.message; });
+}
+</script>
+</body>
+</html>

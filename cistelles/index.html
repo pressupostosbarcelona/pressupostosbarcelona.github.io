@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cistelles · Pressupostos de Barcelona</title>
+<meta name="description" content="Cistelles temàtiques del pressupost de l'Ajuntament de Barcelona, definides per codis en fitxers públics.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Cistelles · Pressupostos de Barcelona">
+<meta property="og:description" content="Cistelles temàtiques del pressupost de l'Ajuntament de Barcelona, definides per codis en fitxers públics.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/cistelles/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/general.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="cistelles">
+<main class="wrap">
+  <h1>Cistelles temàtiques</h1>
+  <p class="mute text">Una cistella agrupa partides del pressupost sobre un mateix tema. Es defineix per codis, mai per paraules, en un fitxer públic que qualsevol pot revisar a <a href="https://github.com/pressupostosbarcelona/pressupostosbarcelona.github.io/tree/main/config/cistelles">config/cistelles</a>. També en pots fer una de pròpia al comparador.</p>
+  <div class="grid g3" id="llista" style="margin-top:20px"><p class="carrega">Carregant…</p></div>
+</main>
+<script src="../assets/comu.js"></script>
+<script>
+{
+const { $, esc, euros, base, sparkline, ARREL } = PB;
+base().then(({ R }) => {
+  $('llista').innerHTML = R.cistelles.map(c => { const i = c.exe.findLastIndex(v => v != null);
+    return `<a class="targeta" href="${ARREL}cistelles/${esc(c.id)}/"><h3>${esc(c.nom)}</h3><span class="faint">${esc(c.descripcio)}</span>${sparkline(c.exe)}<b>${euros(c.exe[i])}</b> <span class="mute">executat ${R.anys[i]}</span></a>`; }).join('')
+    + `<a class="targeta" href="${ARREL}comparar/"><h3>Fes la teva</h3><span class="faint">Al comparador pots ajuntar partides en una cistella pròpia i compartir-la amb un enllaç.</span><p style="margin-top:20px"><span class="btn">Obrir el comparador</span></p></a>`;
+});
+}
+</script>
+</body>
+</html>

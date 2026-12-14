@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Metodologia · Pressupostos de Barcelona</title>
+<meta name="description" content="Com s'obtenen, es comproven i es mostren les xifres del pressupost.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pressupostos de Barcelona">
+<meta property="og:title" content="Metodologia · Pressupostos de Barcelona">
+<meta property="og:description" content="Com s'obtenen, es comproven i es mostren les xifres del pressupost.">
+<meta property="og:url" content="https://pressupostosbarcelona.github.io/metodologia/">
+<meta property="og:image" content="https://pressupostosbarcelona.github.io/assets/og/general.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estil.css">
+</head>
+<body data-pagina="metodologia">
+<main class="wrap"><div class="text">
+  <h1>Metodologia</h1>
+  <p class="mute">Com s'obtenen, es comproven i es mostren les xifres.</p>
+  <div class="passos">
+    <div><b>Descarregar</b>CSV d'Open Data BCN i PDFs oficials, amb empremta digital.</div>
+    <div><b>Normalitzar</b>Un sol format per a tots els anys, amb el fitxer i la fila d'origen.</div>
+    <div><b>Verificar</b>Quadratura amb el total oficial de cada any.</div>
+    <div><b>Publicar</b>Cada mes, si tot quadra.</div>
+  </div>
+  <h2>D'on surten les dades</h2>
+  <p>Del conjunt de dades «Pressupost de despeses» d'Open Data BCN, un fitxer per any, amb llicència CC BY 4.0. Cada línia és una aplicació pressupostària: classificació per programes (àrea, política, grup, programa i subprograma), econòmica (capítol, article, concepte i subconcepte) i orgànica (qui la gestiona). Els anys que no hi són en format obert s'afegiran a partir dels PDFs oficials, indicant la pàgina de cada xifra.</p>
+  <h2>Pressupostat i executat</h2>
+  <p>Pressupostat és el crèdit inicial aprovat. Executat són les obligacions reconegudes (columna «Obligat»). No se sumen mai ni es barregen en un mateix gràfic.</p>
+  <h2>Res no s'estima</h2>
+  <p>Si una xifra no existeix en una font oficial, o si les dades d'un any no quadren amb la liquidació oficial, no es mostra. Al gràfic apareix com un buit i el panell de la font n'explica el motiu.</p>
+  <h2>Mesures</h2>
+  <p>Euros corrents; percentatge del total del mateix any i tipus; euros per habitant (padró de l'INE a 1 de gener); índex amb el primer any = 100; euros constants del darrer any complet (IPC de Catalunya, INE). Les mesures que depenen de dades de l'INE només s'activen quan hi ha la xifra oficial.</p>
+  <h2>Abast</h2>
+  <p>Només l'Ajuntament com a entitat. Quan transfereix diners a un ens municipal (ICUB, BSM, BIMSA…) es veu la transferència, però no com la gasta l'ens.</p>
+  <h2>Cistelles</h2>
+  <p>Es defineixen per codis, mai per paraules, en fitxers públics que qualsevol pot revisar i proposar de canviar. Cada cistella diu què inclou i què no. Els canvis de codi entre anys es recullen a la taula d'equivalències.</p>
+  <h2>Comparador</h2>
+  <p>Es pot comparar qualsevol cistella, programa o partida amb qualsevol altra. Una partida és la combinació de subprograma, subconcepte econòmic i orgànic, el nivell més detallat que publica l'Ajuntament. Si una partida només existeix un any, només surt aquell any.</p>
+  <h2>Codi obert</h2>
+  <p>Tot el codi, els fitxers originals i les dades netes són a <a href="https://github.com/pressupostosbarcelona/pressupostosbarcelona.github.io">GitHub</a>. Si trobes un error, obre-hi una incidència.</p>
+</div></main>
+<script src="../assets/comu.js"></script>
+</body>
+</html>

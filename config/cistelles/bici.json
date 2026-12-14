@@ -1,0 +1,15 @@
+{
+  "id": "bici",
+  "nom": "Bicicleta",
+  "descripcio": "Despesa municipal identificable com a bicicleta: el servei del Bicing i les partides que porten la bici al nom.",
+  "inclou": [
+    {"subprograma": "44121", "nota": "Servei del Bicing, tot el subprograma"},
+    {"subconcepte": "48845", "nota": "Subvenció a l'Associació Bicihub"},
+    {"subprograma": "15131", "subconcepte": "60302", "anys": [2018], "nota": "Bicing elèctric, instal·lacions"},
+    {"subprograma": "15131", "subconcepte": "63895", "anys": [2025], "nota": "Bicing elèctric, redacció de projectes (el codi es fa servir per a altres coses altres anys)"},
+    {"subprograma": "15131", "subconcepte": "76443", "anys": [2023, 2024], "nota": "Transferència a l'AMB, programa metropolità de desenvolupament de la bicicleta"},
+    {"subprograma": "15331", "subconcepte": "74487", "anys": [2021], "nota": "Carril bici Tram Sud–Sagrera (BSAV)"},
+    {"subprograma": "15344", "subconcepte": "60317", "anys": [2023], "nota": "Pressupostos participatius, carril bici"}
+  ],
+  "no_inclou": "Els carrils bici pagats dins d'obres generals d'urbanització o d'encàrrecs a BIMSA, perquè no tenen línia pròpia al pressupost. La cistella mesura la despesa identificable com a bici, no tota la despesa en bici."
+}
