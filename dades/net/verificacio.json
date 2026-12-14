@@ -4,7 +4,7 @@
     "2016": {
       "executat": {
         "quadra": true,
-        "total_dades_meur": "2702.366",
+        "total_dades_meur": "2702.370",
         "total_oficial_meur": "2702.5",
         "capitols": [
           {
@@ -15,7 +15,7 @@
           },
           {
             "capitol": "2",
-            "dades_meur": "570.796",
+            "dades_meur": "570.799",
             "oficial_meur": "570.8",
             "quadra": true
           },
@@ -51,7 +51,7 @@
           },
           {
             "capitol": "8",
-            "dades_meur": "16.598",
+            "dades_meur": "16.599",
             "oficial_meur": "16.6",
             "quadra": true
           },
@@ -66,12 +66,12 @@
       },
       "inicial": {
         "estat": "sense referència",
-        "total_dades_meur": "2455.941",
+        "total_dades_meur": "2455.934",
         "publicable": true
       },
       "coherencia": {
-        "inicial_mes_modificacions_menys_definitiu_eur": 6730.38,
-        "quadra": false
+        "inicial_mes_modificacions_menys_definitiu_eur": 0.0,
+        "quadra": true
       }
     },
     "2017": {

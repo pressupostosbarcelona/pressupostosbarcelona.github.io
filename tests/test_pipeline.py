@@ -55,3 +55,18 @@ class TestNormalitzar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRealinea(unittest.TestCase):
+    def test_files_2016_desplacades(self):
+        from pipeline.normalitzar import realinea
+        f1 = ["2","DESPESES EN BENS CORRENTS I SERVEIS","22","MATERIAL, SUBMINISTRAMENTS I ALTRES","226","DESPESES NO INCLOSES A ALTRES APARTATS","22610","Despeses compra serveis","0608","NOU BARRIS","3","Producció de béns públics de caràcter preferent","31","Salut","313","3131","31311","Promoció de la salut","0,00","6.000,00","6.000,00","6.000,00","5.868,64","5.868,64","3.000,00","2.868,64","",""]
+        r = realinea(f1)
+        self.assertEqual(r[14:20], ["313", "", "3131", "", "31311", "Promoció de la salut"])
+        self.assertEqual(r[25], "5.868,64")
+        f2 = ["2","DESPESES EN BENS CORRENTS I SERVEIS","29","299","29999","Ajust pròrroga cap.2","0201","GERÈNCIA DE DRETS SOCIALS","2","Actuacions de protecció i promoció social","29","299","2999","29999","Ajust pròrroga AD2","0,00","4.555,33","4.555,33","0,00","0,00","0,00","0,00","0,00","","","","",""]
+        r = realinea(f2)
+        self.assertEqual(r[2:8], ["29", "", "299", "", "29999", "Ajust pròrroga cap.2"])
+        self.assertEqual(r[18:20], ["29999", "Ajust pròrroga AD2"])
+        self.assertEqual(r[21], "4.555,33")
+        self.assertEqual(len(r), 28)
